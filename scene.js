@@ -15,7 +15,7 @@ disconnectedCallback(){cancelAnimationFrame(this._raf);if(this.renderer)this.ren
 attributeChangedCallback(n,o,v){if(this._ready&&o!==null&&o!==v)this._rebuildParticles();}
 get density(){const d=parseFloat(this.getAttribute('density'));return clamp(isNaN(d)?1:d,0.2,2.5);}
 async _boot(){
-  let T;try{T=await import(THREE_URL);}catch(e){this.innerHTML='<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5c6d79;font:12px monospace">3D unavailable — WebGL / network required</div>';return;}
+  let T;try{T=await import(THREE_URL);}catch(e){this.innerHTML='<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5c6d79;font:12px monospace">3D unavailable: WebGL / network required</div>';return;}
   this.T=T;this._setup();
 }
 _setup(){
@@ -305,7 +305,7 @@ _buildCurve(){
     const s=this._textSprite(d[1],'#bdf1ff',0.8);s.position.set(px(d[0]),YB-0.45,0);g.add(s);this._sprites.push(s);this.curveExtras.push(s.material);});
   const axis=new T.Mesh(new T.PlaneGeometry(XW+0.6,0.016),new T.MeshBasicMaterial({color:0x3a4c58,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));
   axis.position.set(X0,YB,0);g.add(axis);this.curveExtras.push(axis.material);
-  const cap=this._textSprite('FUEL BURN SAVED — 90% CONFIDENCE','#7d8f9c',1.05);cap.position.set(X0,YB-1.0,0);g.add(cap);this._sprites.push(cap);this.curveExtras.push(cap.material);
+  const cap=this._textSprite('FUEL BURN SAVED · 90% CONFIDENCE','#7d8f9c',1.05);cap.position.set(X0,YB-1.0,0);g.add(cap);this._sprites.push(cap);this.curveExtras.push(cap.material);
   g.visible=false;this.scene.add(g);
 }
 
